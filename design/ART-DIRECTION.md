@@ -1,0 +1,9 @@
+# Editorial design acceptance brief — 2027-01-01
+- Owner: Yoshlar Ventures SF; direction agreed in the user's exchange with Azim. User confirms authorization to reuse official imagery and branding.
+- Goal: a calm, materially crafted founder-oriented site, not a generic SaaS landing page. Use an authentic archive for people and place; the custom Blender sculpture illustrates the geographic connection without claiming to be documentary photography.
+- Design: light paper, deep forest/ink, terracotta used sparingly; Fraunces display, DM Sans text, DM Mono captions. Use actual thematic founder stories and a hierarchy of editorial modules, not repeated marketing cards. Figma foundation file: https://www.figma.com/design/G2TBO9V933BcdJ3134zjMV (editable 27 variables, 5 text styles).
+- Flows: read the home page, navigate founder directory and exact profile, search/filter and recover empty state, view and navigate photo archive, open official waitlist. No local personal-data collection.
+- Checks: wide desktop, 320px and 390px reflow; focus/menu/lightbox/keyboard; no global motion and respect reduced motion; semantic headings and contrast. English only.
+- Evidence: primary office launch announcement https://gov.uz/en/yoshlar/news/view/234408 ; office lead publicly reported the office opening in July 2026 in his profile https://uz.linkedin.com/in/azimegamberdiev . Existing founder archive snapshot from previously acquired official materials; update founder facts and financial figures with the owner before final production release.
+- Geographic artwork: original Blender scene generator in render-bridge.py, with geodetic reference coordinates and a raised great-circle arc; not a travel route. The PNG is intermediate; the WebP is the site asset.
+- Scope boundary: no change to sf.yoshlarventures.uz until existing waitlist endpoint is integrated and owner signs off. No speculative funding or outcome claims.

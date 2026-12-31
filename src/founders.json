@@ -1,0 +1,120 @@
+[
+  {
+    "company": "Cerberus",
+    "name": "Aziz Akhmedkhodjaev",
+    "role": "Founder",
+    "sector": "Security",
+    "category": "ai",
+    "image": "aziz",
+    "description": "AI-powered security testing with machine-checked proofs designed to keep every action safe. Cerberus brings full web-app audits down from weeks to hours.",
+    "website": "https://c7-security.com/",
+    "linkedin": "https://linkedin.com/in/aziz-akhmedkhodjaev-b71625283/"
+  },
+  {
+    "company": "Superclerk",
+    "name": "Bahodir Rajabov",
+    "role": "Founder",
+    "sector": "Agentic AI",
+    "category": "ai",
+    "image": "bahodir",
+    "description": "Autonomous AI agents for end-to-end small business operations.",
+    "website": "https://superclerk.com/",
+    "linkedin": "https://linkedin.com/in/bahodirr"
+  },
+  {
+    "company": "Humaid",
+    "name": "Bobirjon Mardonov",
+    "role": "Founder",
+    "sector": "Physical AI",
+    "category": "robotics",
+    "image": "bobirjon",
+    "description": "The data layer for physical AI — collecting and labeling first-person demonstrations for robots across manufacturing, warehousing and hospitality.",
+    "website": "https://humaid.co/",
+    "linkedin": "https://uz.linkedin.com/in/bobirjon-mardonov"
+  },
+  {
+    "company": "Stealth",
+    "name": "Feruza Mukhammadieva",
+    "role": "Founder, with Nur D.",
+    "sector": "Undisclosed",
+    "category": "stealth",
+    "image": "feruza",
+    "description": "Building in stealth.",
+    "linkedin": "https://linkedin.com/in/feruzaieva/"
+  },
+  {
+    "company": "Defex Robotics",
+    "name": "Husan Mavlonov",
+    "role": "CEO, with Hasan Mavlonov",
+    "sector": "Robotics",
+    "category": "robotics",
+    "image": "husan",
+    "description": "Self-teaching robots for assembling and inspecting electronic components, built to reduce the reprogramming needed when factories change products.",
+    "website": "https://defexrobotics.com/",
+    "linkedin": "https://linkedin.com/in/husan-mavlonov/"
+  },
+  {
+    "company": "Stealth",
+    "name": "Makhmud Islamov",
+    "role": "Founder",
+    "sector": "Undisclosed",
+    "category": "stealth",
+    "image": "makhmud",
+    "description": "Building in stealth.",
+    "linkedin": "https://linkedin.com/in/im-makhmud"
+  },
+  {
+    "company": "Digitus Labs",
+    "name": "Malika Vahobova",
+    "role": "CEO",
+    "sector": "Robotics data",
+    "category": "robotics",
+    "image": "malika",
+    "description": "A wearable sensor glove that captures finger motion and force to help robots learn the sense of touch that video alone cannot provide.",
+    "website": "https://digituslabs.ai/",
+    "linkedin": "https://linkedin.com/in/malika-vahobova/"
+  },
+  {
+    "company": "Stealth",
+    "name": "Nasim Nosirov",
+    "role": "Founder",
+    "sector": "Undisclosed",
+    "category": "stealth",
+    "image": "nasim",
+    "description": "Building in stealth.",
+    "linkedin": "https://linkedin.com/in/nasimnosirov"
+  },
+  {
+    "company": "Twolabs",
+    "name": "Sardor Rahmatulloev",
+    "role": "CEO, co-founder, with Danyal",
+    "sector": "AI data",
+    "category": "ai",
+    "image": "sardor",
+    "description": "Private training data for frontier artificial intelligence.",
+    "website": "https://twolabs.ai/",
+    "linkedin": "https://linkedin.com/in/sardor-rahmatulloev"
+  },
+  {
+    "company": "theCargo",
+    "name": "Ziyobek Turdiev",
+    "role": "Founder, with Bakhtiyor Ergashev",
+    "sector": "Auto transport",
+    "category": "other",
+    "image": "ziyobek",
+    "description": "An AI operating system for auto-transport brokers, bringing quoting, dispatching and calls into a single platform.",
+    "website": "https://thecargo.io/",
+    "linkedin": "https://linkedin.com/in/ziyobek-turdiev"
+  },
+  {
+    "company": "Siml",
+    "name": "Zuhayr Zhanoff",
+    "role": "Founder, with Nurtilek",
+    "sector": "Payments",
+    "category": "other",
+    "image": "zuhayr",
+    "description": "Agentic payments for ecommerce.",
+    "website": "https://getsiml.com/",
+    "linkedin": "https://linkedin.com/in/yourmajestyzuha"
+  }
+]
