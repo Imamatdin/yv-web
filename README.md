@@ -1,4 +1,3 @@
-<stdin>:2: SyntaxWarning: invalid escape sequence '\`'
 # Yoshlar Ventures — San Francisco
 
 Production frontend candidate, 2027-01-01. A standalone, host-independent redesign of the December 19 editorial prototype. No third-party runtime dependencies, analytics, API keys, framework lock-in or network calls beyond ordinary outbound links.
