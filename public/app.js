@@ -18,7 +18,7 @@
     const search=directory.querySelector('#founder-search');
     const results=directory.querySelector('.result-count');
     const empty=directory.querySelector('.no-results');
-    const cards=Array.from(directory.querySelectorAll('.founder-card'));
+    const cards=Array.from(directory.querySelectorAll('.founder-row'));
     const filters=Array.from(directory.querySelectorAll('.filter'));
     let selected='all';
     const render=()=>{
@@ -47,7 +47,7 @@
     const move=n=>{current=(current+n+photos.length)%photos.length;show()};
     const open=(index,trigger)=>{current=index;lastTrigger=trigger;show();gallery.showModal();gallery.querySelector('.lightbox-close').focus()};
     document.querySelectorAll('[data-photo]').forEach(link=>link.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(Number(link.dataset.photo),link)}));
-    openAll.hidden=false;openAll.addEventListener('click',()=>open(0,openAll));
+    if(openAll){openAll.hidden=false;openAll.addEventListener('click',()=>open(0,openAll));}
     gallery.querySelector('.lightbox-close').addEventListener('click',()=>gallery.close());
     gallery.querySelector('.photo-prev').addEventListener('click',()=>move(-1));
     gallery.querySelector('.photo-next').addEventListener('click',()=>move(1));

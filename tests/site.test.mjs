@@ -26,9 +26,9 @@ test('every internal href and src points to a generated file or valid page ancho
     }
   }
 });
-test('all published founder cards and profile pages have correct content without JavaScript',()=>{
+test('all published founder rows and profile pages have correct content without JavaScript',()=>{
   const directory=read('founders/index.html');
-  assert.equal((directory.match(/class="founder-card"/g)||[]).length,11);
+  assert.equal((directory.match(/class="founder-row"/g)||[]).length,11);
   for(const p of profiles){
     assert.ok(directory.includes('href="/founders/'+slug(p)+'/'));
     assert.ok(read('founders/'+slug(p)+'/index.html').includes('<h1>'+p.name+'</h1>'));
@@ -53,4 +53,22 @@ test('single top-level page heading and accessible navigation in each HTML page'
     assert.ok(html.includes('id="main"'),file);
     assert.ok(html.includes('aria-label="Main navigation"'),file);
   }
+});
+
+test('card-free editorial layouts retain the original route, panorama and companion details',()=>{
+  const home=read('index.html');
+  assert.match(home,/class="route-canvas"/);
+  assert.match(home,/Trace the connection/);
+  assert.match(home,/class="route-fallback"/);
+  assert.match(home,/class="hero-photo"/);
+  assert.match(home,/class="featured-register"/);
+  for(const file of htmlFiles(dist)){
+    const html=readFileSync(file,'utf8');
+    assert.ok(!/class="[^"]*\b(?:founder-card|gallery-card|bento|feature-card)\b/.test(html),file);
+    assert.match(html,/src="\/assets\/sf-vista.webp"/);
+    assert.match(html,/class="pixel pet-bird"/);
+    assert.match(html,/class="pixel pet-robot"/);
+  }
+  assert.ok(existsSync(join(dist,'scene.js')));
+  assert.ok(existsSync(join(dist,'assets/sf-vista.webp')));
 });

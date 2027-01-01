@@ -1,9 +1,25 @@
-# Editorial design acceptance brief — 2027-01-01
-- Owner: Yoshlar Ventures SF; direction agreed in the user's exchange with Azim. User confirms authorization to reuse official imagery and branding.
-- Goal: a calm, materially crafted founder-oriented site, not a generic SaaS landing page. Use an authentic archive for people and place; the custom Blender sculpture illustrates the geographic connection without claiming to be documentary photography.
-- Design: light paper, deep forest/ink, terracotta used sparingly; Fraunces display, DM Sans text, DM Mono captions. Use actual thematic founder stories and a hierarchy of editorial modules, not repeated marketing cards. Figma foundation file: https://www.figma.com/design/G2TBO9V933BcdJ3134zjMV (editable 27 variables, 5 text styles).
-- Flows: read the home page, navigate founder directory and exact profile, search/filter and recover empty state, view and navigate photo archive, open official waitlist. No local personal-data collection.
-- Checks: wide desktop, 320px and 390px reflow; focus/menu/lightbox/keyboard; no global motion and respect reduced motion; semantic headings and contrast. English only.
-- Evidence: primary office launch announcement https://gov.uz/en/yoshlar/news/view/234408 ; office lead publicly reported the office opening in July 2026 in his profile https://uz.linkedin.com/in/azimegamberdiev . Existing founder archive snapshot from previously acquired official materials; update founder facts and financial figures with the owner before final production release.
-- Geographic artwork: original Blender scene generator in render-bridge.py, with geodetic reference coordinates and a raised great-circle arc; not a travel route. The PNG is intermediate; the WebP is the site asset.
-- Scope boundary: no change to sf.yoshlarventures.uz until existing waitlist endpoint is integrated and owner signs off. No speculative funding or outcome claims.
+# Art direction: Across the Pacific — 2027-01-01
+
+Owner review: Azim / Yoshlar Ventures SF. User explicitly requests a light site with **no visual boxes anywhere**, no generic cards and intentional creative craftsmanship. Existing official assets were authorized for reuse; preserve the waitlist handoff and founder content.
+
+## References and decisions
+
+Reviewed supplied screenshot references (illustrated Arbor/Corniche/Canopy endings, Derek's flock, computational ASCII/dither work, Claude developer pixel character, cinematic technology scenes), plus the public sites below on 2027-01-01. We borrow principles, not templates, artwork, mascots, or proprietary interfaces.
+
+- Stripe Press (https://stripe.press/book/scaling-people): typographic rhythm, readable editorial notes and object-led composition.
+- DesignBookmark Motion (https://designbookmark.com/motion), Movin (https://movin.design/), 60fps (https://60fps.design/), Animate UI (https://animate-ui.com/): investigate purposeful motion, state clarity and responsive interaction. Implement original lightweight CSS/canvas motion; no copied components or dependencies.
+- Memorables (https://memorabl.es/), Refero (https://refero.design/), Mobbin (https://mobbin.com/), 21st (https://21st.dev/): visual direction and shipped interaction patterns; not a pattern library as the final design.
+- DjectStudio (https://djectstudio.com/), Slidshift (https://slidshift.com/), Shotreel (https://shotreel.app/): composition, presentation and film sequencing references; no template import.
+- Neat Icons (https://neaticons.com/), Logosystem (https://logosystem.co/), SVGL (https://svgl.app/), Component Gallery (https://component.gallery/): restraint in iconography, marks and semantic controls. Preserve Yoshlar's official logo and use text arrows rather than a decorative icon library.
+- Claude developer site (https://claude.dev/): developer culture and playful detail; two original pixel companions nod to Claude Code and Codex, not official mascots or endorsements.
+- CSS Design Awards, Dec 2026 and other 2026 entries: cinematic, typographic, WebGL and motion-led work. Use motion as an accent, not a mandatory scroll experience.
+
+## Acceptance contract
+
+- Continuous paper and ink composition; no cards, raised panels, border-enclosed controls, pills, bento grids or boxed section fills. Images are editorial photographs, not card backgrounds. Use purposeful whitespace, horizontal reading rules only where useful, scale shifts and an illustrated full-width ending. Preserve official logo even though its mark has a square silhouette; focus outlines are essential accessibility indicators, not layout chrome.
+- Home: broad typography, one authentic full-bleed documentary photograph, original mathematical globe/route illustration, editorial founder register, one-at-a-time photo archive and a memorable Golden Gate footer. Two original developer companions are incidental; no fabricated affiliations.
+- All 16 routes, 11 founder profiles, search, category filter, 19 photos, mobile menu, lightbox and official application link remain functional. No data collection. Desktop single line directories adapt to readable stacked rows. Text actions are underlined or arrow-marked, keyboard focus obvious, touch targets normally 44px. Modal occupies the whole viewport rather than a floating box.
+- English only. 320/390/768/1440 px reflow, keyboard checks, reduced motion (no looping programmatic animation); no hover-exclusive content. All art is decorative or explicitly labeled with text alternatives. Maintain 4.5:1 contrast for body copy.
+- Confidence: founder profile data and photos remain the previously acquired official archive, not newly verified claims. No production domain/DNS change. The separate Pages review uses noindex. No new third-party JS dependencies.
+- Prior editable Figma token specimen: https://www.figma.com/design/G2TBO9V933BcdJ3134zjMV (previous foundations, not a current full-page mockup). Original Blender source remains in design/render-bridge.py as history; page uses a new live projection.
+- Rollback: original commits remain in history. Deploy the current static build using the separate gh-pages branch.
