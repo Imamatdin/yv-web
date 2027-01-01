@@ -1,11 +1,5 @@
 'use strict';
 (() => {
-  // Optional first-party companion images: render only after a valid image
-  // arrives. Slow or failed requests, and no-JS visits, retain text links.
-  document.querySelectorAll('.companion img').forEach(img=>{
-    const ready=()=>{if(img.naturalWidth>0&&img.naturalHeight>0)img.closest('.companion').classList.add('pet-loaded')};
-    if(img.complete)ready();else img.addEventListener('load',ready,{once:true});
-  });
   const header=document.querySelector('.site-header');
   const nav=document.querySelector('#primary-nav');
   const menu=document.querySelector('.menu-toggle');
