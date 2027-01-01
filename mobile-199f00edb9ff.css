@@ -1,0 +1,158 @@
+/* Mobile edition — an independent editorial composition.
+   The automatic site selects this at 760px and below. The explicit /mobile/
+   review document loads this same sheet at every width. Container-relative
+   sizing keeps the review column and real phone layouts identical. */
+:root{--gutter:clamp(18px,5.15cqw,32px);--section:clamp(54px,13cqw,78px)}
+html{scroll-padding-top:18px}
+body{container-type:inline-size;container-name:mobile}
+body[data-layout=mobile]{max-width:390px;margin-inline:auto}
+h1{font-size:clamp(2.75rem,11cqw,4.5rem)}
+h2{font-size:clamp(2.45rem,10cqw,4.15rem);line-height:1.04}
+.eyebrow{font-size:.7rem;letter-spacing:.06em}
+figcaption{font-size:.7rem}
+.action{font-size:1.1rem;gap:12px}
+
+/* Navigation is in the document flow instead of covering half the phone. */
+.site-header{position:relative}
+.nav{min-height:62px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px}
+.brand{gap:9px}
+.brand img{width:32px;height:32px}
+.wordmark{font-size:.94rem}
+.wordmark>span{font-size:.69rem;margin-top:4px}
+.site-header .nav nav{grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:3px;padding:7px 0 16px}
+.site-header.js-ready .nav nav{display:none;position:static}
+.site-header.js-ready .nav nav.open{display:flex}
+.site-header.js-ready .menu-toggle{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;color:var(--ink);padding:4px 0;font-weight:700;font-size:.95rem}
+.menu-lines{width:20px;height:9px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .2s}
+.menu-toggle[aria-expanded=true] .menu-lines{transform:rotate(90deg)}
+.nav nav>a{font-size:1.08rem;min-height:44px}
+
+/* Cover: reading and applying come first, a different candid photograph
+   follows. It is a mobile editorial page, not columns collapsed into a stack. */
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:33px}
+.hero-title{align-self:auto}
+.hero h1{font-size:clamp(2.4rem,12cqw,4.65rem);line-height:.99;letter-spacing:-.059em}
+.hero h1 .desktop-headline,.hero-bottom>p:not(.mobile-deck){display:none}
+.hero h1 .mobile-headline,.hero-bottom .mobile-deck{display:block}
+.hero-bottom{align-self:auto;display:block;margin-top:19px}
+.hero-bottom .mobile-deck{font-size:1.06rem;line-height:1.48;max-width:34ch}
+.hero-bottom .action{font-size:1.08rem;margin-top:9px}
+.hero-photo{width:calc(100% + 2 * var(--gutter));margin:23px calc(-1 * var(--gutter)) 0;align-self:auto;min-width:0}
+.hero-photo picture{display:block}
+.hero-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 42%}
+.hero-photo figcaption{font-size:.69rem;padding:8px var(--gutter) 0}
+
+/* Clear narrative rhythm: office copy, portrait route with its own typography,
+   another actual photo, then three short unboxed editorial paragraphs. */
+.section-heading,.office-intro{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:25px}
+.section-heading .eyebrow,.office-intro .eyebrow{margin-bottom:9px}
+.section-heading>p{font-size:1.04rem;line-height:1.5}
+.office-intro>div:first-child{flex:auto}
+.office-intro h2 br{display:none}
+.office-copy{max-width:47ch;flex:auto}
+.office-intro{margin-bottom:17px}
+.office-copy p{margin-bottom:12px;font-size:1.03rem;line-height:1.5}
+.office-copy p:last-of-type{margin-bottom:6px}
+.route-figure{width:calc(100% + 2 * var(--gutter));max-width:none;margin:0 calc(-1 * var(--gutter)) 26px}
+.route-atlas img{width:100%;height:auto;aspect-ratio:1000/1220}
+.route-city{font-size:clamp(1.02rem,4.85cqw,1.45rem);line-height:1.08;letter-spacing:-.04em;text-shadow:0 0 4px var(--paper),0 0 8px var(--paper),0 0 12px var(--paper)}
+.route-tashkent{--city-y:12.85%;left:calc(34.088% - 10px);right:auto;top:calc(var(--city-y) - .57em);transform:translateX(-100%);text-align:right}
+.route-sf{--city-y:85.697%;left:auto;right:calc(21.776% + 10px);top:calc(var(--city-y) - .57em);transform:none;text-align:right}
+.route-ocean{left:24%;top:53%;font-size:.54rem;letter-spacing:.1em}
+.route-figure figcaption{position:absolute;z-index:2;left:var(--gutter);top:65%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;text-align:left;max-width:43%;font-size:.76rem;line-height:1.4}
+.route-figure figcaption strong{font-size:clamp(1.65rem,8.3cqw,2.5rem)}
+.route-figure figcaption span{max-width:17ch}
+.office-documentary{display:flex;flex-direction:column;gap:25px;align-items:stretch}
+.office-documentary figure{margin-right:0}
+.office-documentary img{aspect-ratio:1.35;object-fit:cover;object-position:54% center}
+.office-documentary figcaption{margin-top:7px}
+.office-details h3{font-size:1.33rem;margin-bottom:6px;line-height:1.15}
+.office-details p{font-size:.99rem;line-height:1.5;margin-bottom:19px}
+
+/* One feature, two short dispatches. The desktop retains its wider magazine
+   spread; phones do not have to scroll through three equally oversized blocks. */
+.founders-section{padding-top:0}
+.founders-section .section-heading{gap:6px}
+.founder-feature{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:33px}
+.founder-feature figure{width:100%;max-width:none}
+.founder-feature img{aspect-ratio:1.32;object-fit:cover;object-position:center 36%}
+.founder-feature h3{font-size:clamp(2.3rem,8.8cqw,3.6rem);margin:6px 0}
+.founder-feature figcaption{margin-top:6px}
+.story-deck{font-size:1rem;line-height:1.52;margin:12px 0 6px}
+.editorial-spread{display:flex;flex-direction:column;gap:28px;align-items:stretch}
+.founder-story,.founder-story:nth-child(2){display:grid;grid-template-columns:clamp(85px,28cqw,156px) minmax(0,1fr);align-items:start;gap:0 15px;margin:0}
+.founder-story figure,.founder-story:nth-child(2) figure{width:100%;margin:0}
+.founder-story img{aspect-ratio:1;object-fit:cover;object-position:50% 36%}
+.founder-story figcaption,.founder-story .eyebrow{display:none}
+.founder-story .story-body{min-width:0;margin:0}
+.founder-story .mobile-story-name{display:block;color:var(--muted);font-size:.75rem;line-height:1.35;overflow-wrap:anywhere}
+.founder-story h3{font-size:clamp(1.4rem,5.7cqw,2.1rem);letter-spacing:-.035em;line-height:1.07;margin:5px 0}
+.founder-story .story-deck{font-size:.9rem;line-height:1.47;margin:7px 0 0}
+.founder-story .text-link{font-size:.91rem;gap:7px}
+
+/* Photography and action remain full-width, not framed components. */
+.gallery-section{padding-top:0}
+.gallery-section .section-heading{margin-bottom:22px}
+.photo-lead img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 42%}
+.photo-lead figcaption{align-items:flex-start;flex-direction:column;gap:3px;padding-top:8px}
+.callout{display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding-bottom:60px}
+.callout h2{font-size:clamp(2.9rem,10.7cqw,4.65rem);line-height:1.01}
+.callout h2 br{display:none}
+.callout p{font-size:1.05rem;line-height:1.5;margin-bottom:6px}
+
+/* Shared workflows, explicitly laid out for touch/reflow. */
+.inner-page,.profile-page,.apply-page{padding-top:30px}
+.page-heading{margin-top:15px;margin-bottom:22px}
+.page-heading h1{font-size:clamp(2.75rem,11cqw,4.8rem)}
+.directory-controls{gap:12px}
+.filters{gap:0 18px}
+.filter{font-size:.91rem}
+.search{width:100%;min-width:0}
+.founder-link{grid-template-columns:64px minmax(0,1fr) 19px;gap:7px 13px;padding-block:15px;min-height:82px}
+.founder-link .portrait{grid-row:1/3}
+.founder-name h2,.founder-name h3{font-size:clamp(1.55rem,5.5cqw,2.6rem);line-height:1.06}
+.founder-name p{font-size:.94rem}
+.founder-link .sector{grid-column:2;grid-row:2;font-size:.7rem}
+.founder-link>.arrow{grid-column:3;grid-row:1/3;font-size:1.2rem}
+.profile-layout,.apply-layout,.application-details{grid-template-columns:minmax(0,1fr);gap:23px}
+.back-link{margin-bottom:18px}
+.profile-image{width:100%}
+.profile-image img{aspect-ratio:1.19;object-position:center 38%}
+.profile-copy h1{font-size:clamp(2.7rem,10cqw,4.3rem);margin:12px 0}
+.profile-role{margin-bottom:22px}
+.profile-description h2{font-size:1.8rem}
+.profile-description p{font-size:1.05rem}
+.profile-actions{margin-top:18px;gap:6px 22px}
+.related h2{font-size:clamp(2.3rem,9cqw,3.2rem)}
+.apply-intro h1{font-size:clamp(2.8rem,10.75cqw,4.7rem);margin:14px 0 18px}
+.apply-intro>p:not(.eyebrow){font-size:1.07rem}
+.apply-cta{margin-top:14px}
+.apply-photo img{aspect-ratio:1.25}
+.application-details{margin-top:45px}
+.application-details h2{font-size:2.4rem}
+.application-details p{font-size:1.03rem}
+.archive-editorial{gap:36px}
+.archive-editorial figure,.archive-editorial figure:nth-child(3n+2),.archive-editorial figure:nth-child(3n+3){width:100%;align-self:auto}
+.lightbox-stage{grid-template-columns:44px minmax(0,1fr) 44px;gap:0}
+.lightbox-stage img{height:min(60vh,550px)}
+.lightbox{padding:16px}
+
+/* The animated panorama and the two official companions are preserved. */
+.footer-body{grid-template-columns:1fr 1fr;gap:18px;padding-bottom:29px}
+.footer-body>div:first-child{grid-column:1/-1}
+.footer-links{gap:2px;font-size:.94rem}
+.footer-links a{min-height:44px}
+.footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:14px 10px;align-items:center}
+.world-clocks{grid-column:1/-1;justify-content:space-between;gap:12px}
+.local-clock time{font-size:.93rem}
+.companion-corner{grid-column:2;grid-row:2;min-width:148px}
+.footer-meta{grid-column:1;grid-row:2;justify-self:start;align-items:flex-start;text-align:left}
+.footer-action{min-height:44px}
+.footer-vista img{aspect-ratio:1.7;object-position:54% bottom;mask-image:linear-gradient(to bottom,transparent,#000 20%)}
+@container mobile (max-width:380px){
+ .wordmark{font-size:.87rem}.wordmark>span{font-size:.65rem}
+ .founder-link{grid-template-columns:54px minmax(0,1fr) 17px;gap:8px 11px}
+ .founder-name h2,.founder-name h3{font-size:1.56rem}
+ .footer-bottom{font-size:.68rem;gap:12px 8px}
+ .companion-corner{min-width:136px}.companions{width:136px;gap:24px}
+}
