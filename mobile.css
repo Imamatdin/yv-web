@@ -58,7 +58,7 @@ figcaption{font-size:.7rem}
 .route-city{font-size:clamp(1.02rem,4.85cqw,1.45rem);line-height:1.08;letter-spacing:-.04em;text-shadow:0 0 4px var(--paper),0 0 8px var(--paper),0 0 12px var(--paper)}
 .route-tashkent{--city-y:12.85%;left:calc(34.088% - 10px);right:auto;top:calc(var(--city-y) - .57em);transform:translateX(-100%);text-align:right}
 .route-sf{--city-y:85.697%;left:auto;right:calc(21.776% + 10px);top:calc(var(--city-y) - .57em);transform:none;text-align:right}
-.route-ocean{left:24%;top:53%;font-size:.54rem;letter-spacing:.1em}
+.route-ocean{display:none} /* The portrait plate needs only the two city labels. */
 .route-figure figcaption{position:absolute;z-index:2;left:var(--gutter);top:65%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;text-align:left;max-width:43%;font-size:.76rem;line-height:1.4}
 .route-figure figcaption strong{font-size:clamp(1.65rem,8.3cqw,2.5rem)}
 .route-figure figcaption span{max-width:17ch}
@@ -138,10 +138,11 @@ figcaption{font-size:.7rem}
 .lightbox{padding:16px}
 
 /* The animated panorama and the two official companions are preserved. */
-.footer-body{grid-template-columns:1fr 1fr;gap:18px;padding-bottom:29px}
-.footer-body>div:first-child{grid-column:1/-1}
-.footer-links{gap:2px;font-size:.94rem}
-.footer-links a{min-height:44px}
+.footer-body{display:block;padding-bottom:21px}
+.footer-navigation{display:flex;align-items:stretch;gap:0;margin-top:17px;width:100%}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px;font-size:.9rem}
+.footer-links a{min-height:44px;min-width:0;gap:5px}
+.footer-social{font-weight:400}
 .footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:14px 10px;align-items:center}
 .world-clocks{grid-column:1/-1;justify-content:space-between;gap:12px}
 .local-clock time{font-size:.93rem}
