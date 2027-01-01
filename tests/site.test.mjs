@@ -64,11 +64,17 @@ test('card-free editorial layouts retain the geographic atlas, panorama and comp
   assert.match(home,/class="route-city route-sf"[^>]*>San Francisco/);
   assert.doesNotMatch(home,/route-canvas|Trace the connection|route-fallback/);
   assert.match(home,/class="hero-photo"/);
-  assert.match(home,/class="featured-register"/);
+  assert.match(home,/class="featured-register editorial-spread"/);
   for(const file of htmlFiles(dist)){
     const html=readFileSync(file,'utf8');
     assert.ok(!/class="[^"]*\b(?:founder-card|gallery-card|bento|feature-card)\b/.test(html),file);
     assert.match(html,/src="\/assets\/sf-vista.webp"/);
+    assert.match(html,/data-zone="America\/Los_Angeles"/);
+    assert.match(html,/data-zone="Asia\/Tashkent"/);
+    assert.match(html,/class="vista-flock"/);
+    assert.match(html,/class="footer-action greeting"/);
+    assert.match(html,/class="footer-action motion-toggle"/);
+    assert.match(html,/src="\/living-footer-[0-9a-f]{12}\.js"/);
     assert.match(html,/class="companion pet-clawd"/);
     assert.match(html,/src="\/assets\/clawd-still\.png"/);
     assert.match(html,/class="companion pet-codex"/);
@@ -81,4 +87,20 @@ test('card-free editorial layouts retain the geographic atlas, panorama and comp
   assert.match(home,/src="\/app-[0-9a-f]{12}\.js"/);
   assert.match(home,/href="\/styles-[0-9a-f]{12}\.css"/);
   assert.ok(existsSync(join(dist,'assets/sf-vista.webp')));
+});
+
+test('founder stories are evidence-linked, preserve all profile routes, and do not fabricate quotations',()=>{
+  const home=read('index.html');
+  const stories=JSON.parse(readFileSync('src/stories.json','utf8'));
+  assert.equal(Object.keys(stories).length,4);
+  assert.equal((home.match(/class="founder-story"/g)||[]).length,2);
+  for(const [id,story] of Object.entries(stories)){
+    const profile=profiles.find(p=>p.image===id);
+    assert.ok(profile);assert.equal(story.source,profile.website);
+    const html=read('founders/'+slug(profile)+'/index.html');
+    assert.ok(html.includes(story.headline));
+    assert.ok(html.includes('class="story-source"'));
+    assert.ok(html.includes('href="'+story.source+'"'));
+    assert.doesNotMatch(html,/<blockquote/);
+  }
 });

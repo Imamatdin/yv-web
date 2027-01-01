@@ -1,0 +1,42 @@
+{
+  "husan": {
+    "headline": "A robot that knows when a connector clicks.",
+    "deck": "In electronics assembly, a cable can appear to be seated while its latch remains open. Defex is building robotic systems that check the connection as they make it.",
+    "paragraphs": [
+      "Husan Mavlonov and his twin brother Hasan are building Defex Robotics around a small but consequential physical task: fitting connectors into circuit boards and wiring harnesses.",
+      "The system brings together cameras, tactile feedback and electrical tests so that a robot can find the port, seat the connector and verify its work. The goal is to handle new parts without weeks of programming a new production cell."
+    ],
+    "source": "https://defexrobotics.com/",
+    "sourceLabel": "Defex Robotics"
+  },
+  "bobirjon": {
+    "headline": "The people teaching robots to work.",
+    "deck": "Humaid records everyday human work from the worker’s own perspective, turning real demonstrations into training material for physical AI.",
+    "paragraphs": [
+      "A robot learning to manipulate objects needs examples from the environments where it will actually operate. Bobirjon Mardonov’s team at Humaid collects demonstrations in settings such as factories, warehouses and commercial kitchens.",
+      "Their capture pipeline combines cameras, depth and motion measurements on a common clock. The recordings are annotated and checked for quality before being delivered to robotics teams. The useful lesson is not just what a worker sees, but how they perform a task."
+    ],
+    "source": "https://humaid.co/",
+    "sourceLabel": "Humaid"
+  },
+  "malika": {
+    "headline": "What a camera cannot feel.",
+    "deck": "Digitus Labs is building a glove that records finger movements and physical contact, including the information a video cannot see.",
+    "paragraphs": [
+      "When a person grasps an object, their fingers can disappear behind it. A camera cannot directly tell how firmly the person is holding it. Malika Vahobova’s team at Digitus Labs is developing hardware to capture those missing signals.",
+      "Its Volar glove combines measurements of finger pose and pressure across the hand with synchronized recording software. The ambition is to give humanoid-robot training systems data about touch as well as movement."
+    ],
+    "source": "https://digituslabs.ai/",
+    "sourceLabel": "Digitus Labs"
+  },
+  "ziyobek": {
+    "headline": "Following a car from quote to delivery.",
+    "deck": "theCargo brings fragmented auto-transport brokerage work into one operating system, from the first customer inquiry to dispatch and delivery.",
+    "paragraphs": [
+      "Ziyobek Turdiev and Bakhtiyor Ergashev are tackling a problem in auto transport that is more operational than glamorous: brokers often have to copy the same order between separate load boards, customer systems and communications tools.",
+      "Their company, theCargo, brings those workflows together. A broker can manage the order, quote, dispatch and track the car through delivery, with automation designed to cut repeated manual work."
+    ],
+    "source": "https://thecargo.io/",
+    "sourceLabel": "theCargo"
+  }
+}
