@@ -55,11 +55,14 @@ test('single top-level page heading and accessible navigation in each HTML page'
   }
 });
 
-test('card-free editorial layouts retain the original route, panorama and companion details',()=>{
+test('card-free editorial layouts retain the geographic atlas, panorama and companion details',()=>{
   const home=read('index.html');
-  assert.match(home,/class="route-canvas"/);
-  assert.match(home,/Trace the connection/);
-  assert.match(home,/class="route-fallback"/);
+  assert.match(home,/class="route-atlas"/);
+  assert.match(home,/src="\/assets\/pacific-atlas\.webp"/);
+  assert.match(home,/11,100 km/);
+  assert.match(home,/class="route-city route-tashkent"[^>]*>Tashkent/);
+  assert.match(home,/class="route-city route-sf"[^>]*>San Francisco/);
+  assert.doesNotMatch(home,/route-canvas|Trace the connection|route-fallback/);
   assert.match(home,/class="hero-photo"/);
   assert.match(home,/class="featured-register"/);
   for(const file of htmlFiles(dist)){
@@ -74,7 +77,7 @@ test('card-free editorial layouts retain the original route, panorama and compan
     assert.equal((html.match(/referrerpolicy="no-referrer"/g)||[]).length,2);
     assert.doesNotMatch(html,/pet-bird|pet-robot/);
   }
-  assert.match(home,/src="\/scene-[0-9a-f]{12}\.js"/);
+  assert.doesNotMatch(home,/src="\/scene-/);
   assert.match(home,/src="\/app-[0-9a-f]{12}\.js"/);
   assert.match(home,/href="\/styles-[0-9a-f]{12}\.css"/);
   assert.ok(existsSync(join(dist,'assets/sf-vista.webp')));
