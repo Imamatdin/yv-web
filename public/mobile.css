@@ -137,23 +137,31 @@ figcaption{font-size:.7rem}
 .lightbox-stage img{height:min(60vh,550px)}
 .lightbox{padding:16px}
 
-/* The animated panorama and the two official companions are preserved. */
-.footer-body{display:block;padding-bottom:21px}
-.footer-navigation{display:flex;align-items:stretch;gap:0;margin-top:17px;width:100%}
-.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px;font-size:.9rem}
-.footer-links a{min-height:44px;min-width:0;gap:5px}
-.footer-social{font-weight:400}
-.footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:14px 10px;align-items:center}
+/* Compact colophon: the phone's navigation sits in the panorama's pale
+   upper margin, after the clocks and companion controls. The desktop nav is
+   hidden, so keyboard and visual reading order agree in either edition. */
+.footer-body{display:block;padding-bottom:16px}
+.footer-body .brand{margin-bottom:8px}
+.footer-navigation--desktop{display:none}
+.footer-bottom{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding-top:15px}
 .world-clocks{grid-column:1/-1;justify-content:space-between;gap:12px}
 .local-clock time{font-size:.93rem}
-.companion-corner{grid-column:2;grid-row:2;min-width:148px}
-.footer-meta{grid-column:1;grid-row:2;justify-self:start;align-items:flex-start;text-align:left}
+.companion-corner{grid-column:1;grid-row:2;min-width:0;justify-self:start;flex-direction:row;gap:8px;flex-wrap:wrap}
+.companions{width:118px;gap:12px}
+.footer-meta{grid-column:2;grid-row:2;justify-self:end;align-items:flex-end;text-align:right}
+.footer-meta>span{display:none}
 .footer-action{min-height:44px}
+.footer-landscape{position:relative}
+.footer-navigation--mobile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr);gap:0 8px;align-items:stretch;justify-self:auto;margin:4px auto -6px;position:relative;z-index:2;font:700 .84rem/1.35 var(--text)}
+.footer-navigation--mobile a{display:flex;align-items:center;gap:4px;min-height:44px;min-width:0}
+.footer-navigation--mobile a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-navigation--mobile .footer-external{font-weight:400;color:var(--muted)}
+.footer-navigation--mobile a:focus-visible{outline-offset:2px}
 .footer-vista img{aspect-ratio:1.7;object-position:54% bottom;mask-image:linear-gradient(to bottom,transparent,#000 20%)}
 @container mobile (max-width:380px){
  .wordmark{font-size:.87rem}.wordmark>span{font-size:.65rem}
  .founder-link{grid-template-columns:54px minmax(0,1fr) 17px;gap:8px 11px}
  .founder-name h2,.founder-name h3{font-size:1.56rem}
  .footer-bottom{font-size:.68rem;gap:12px 8px}
- .companion-corner{min-width:136px}.companions{width:136px;gap:24px}
+ .companion-corner{gap:4px}.companions{width:112px;gap:10px}
 }

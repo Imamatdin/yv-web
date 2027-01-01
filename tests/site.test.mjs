@@ -130,19 +130,29 @@ test('explicit mobile and desktop previews share the canonical content but selec
   }
 });
 
-test('all pages keep the six existing footer links in one accessible navigation group, without a layout switcher',()=>{
+test('each edition preserves all six footer destinations and the phone nav belongs to the panorama',()=>{
+  const desktopCSS=readFileSync('public/styles.css','utf8'),mobileCSS=readFileSync('public/mobile.css','utf8');
+  assert.match(desktopCSS,/\.footer-navigation--mobile\{display:none\}/);
+  assert.match(mobileCSS,/\.footer-navigation--desktop\{display:none\}/);
+  assert.match(mobileCSS,/\.footer-navigation--mobile\{display:grid;grid-template-columns:.*?1fr.*?1fr.*?1\.55fr/);
+  assert.match(mobileCSS,/\.footer-navigation--mobile a\{[^}]*min-height:44px/);
   for(const file of htmlFiles(dist)){
     const html=readFileSync(file,'utf8');
     const footer=html.match(/<footer class="footer">(.+?)<\/footer>/)?.[1];
     assert.ok(footer,file+' missing footer');
-    const nav=footer.match(/<nav class="footer-navigation" aria-label="Footer navigation">(.+?)<\/nav>/)?.[1];
-    assert.ok(nav,file+' missing footer navigation');
-    assert.equal((nav.match(/<a href=/g)||[]).length,6);
-    for(const label of ['The office','Founders','Life in SF','Join the waitlist','LinkedIn','Yoshlar Ventures'])assert.ok(nav.includes('>'+label),file+' missing '+label);
-    assert.match(nav,/href="(?:\/#office|#office)"/);
-    assert.match(nav,/href="\/founders\/"/);
-    assert.match(nav,/href="(?:\/#gallery|#gallery)"/);
-    assert.match(nav,/href="\/apply\/"/);
+    const desktop=footer.match(/<nav class="footer-navigation footer-navigation--desktop" aria-label="Footer navigation">(.+?)<\/nav>/)?.[1];
+    const mobile=footer.match(/<div class="footer-landscape"><nav class="shell footer-navigation footer-navigation--mobile" aria-label="Footer navigation">(.+?)<\/nav><figure class="footer-vista"/)?.[1];
+    assert.ok(desktop&&mobile,file+' missing footer navigation editions');
+    const urls=nav=>[...nav.matchAll(/<a href="([^"]+)"/g)].map(x=>x[1]);
+    assert.equal(urls(desktop).length,6);
+    assert.deepEqual(urls(mobile),urls(desktop));
+    for(const label of ['The office','Founders','Life in SF','LinkedIn','Yoshlar Ventures'])for(const nav of [desktop,mobile])assert.ok(nav.includes('>'+label),file+' missing '+label);
+    assert.match(desktop,/>Join the waitlist/);
+    assert.match(mobile,/aria-label="Join the waitlist">Waitlist/);
+    assert.match(mobile,/href="(?:\/#office|#office)"/);
+    assert.match(mobile,/href="\/founders\/"/);
+    assert.match(mobile,/href="(?:\/#gallery|#gallery)"/);
+    assert.match(mobile,/href="\/apply\/"/);
     assert.doesNotMatch(footer,/footer-views|Homepage layout|href="\/mobile\/"[^>]*>Mobile|href="\/desktop\/"[^>]*>Desktop/);
   }
 });

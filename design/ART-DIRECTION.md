@@ -63,3 +63,8 @@ Reviewed supplied screenshot references (illustrated Arbor/Corniche/Canopy endin
 - Automatic mobile/desktop art direction still uses the canonical max-width:760px media condition. Explicit review URLs remain available but not linked in the site's footer. No production-domain change.
 - Corrected the overlapping incidental ocean label on the portrait map (city labels and distance remain), following the prior live review.
 - Acceptance: all 15 automated checks pass; all 18 Pages routes validate. Browser check of the compact footer follows deployment.
+
+## 2027-01-01 — mobile footer integration
+- Phone screenshot supplied by Imamatdin shows six links in a disconnected three-row area above clocks and pets. Move the phone navigation into the pale upper margin of the bridge panorama; two compact three-link rows, with the redundant mobile credit line removed and pet controls sharing a row. Keep the desktop arrangement unchanged.
+- Acceptance: 320–760 CSS px phone widths, 44px link targets, ink and muted text on paper, same six destinations, meaningful reading/tab order; no selector, no boxes, no JS required for navigation. The two visible placements share one source list; the inactive nav is CSS-hidden (including from assistive technology).
+- Preserve artwork, photo archive, clocks, companions, automated layout selection and desktop. The only shortened label is Waitlist on the phone, retaining its full accessible name. No production-domain changes.
