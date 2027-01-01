@@ -66,8 +66,13 @@ test('card-free editorial layouts retain the original route, panorama and compan
     const html=readFileSync(file,'utf8');
     assert.ok(!/class="[^"]*\b(?:founder-card|gallery-card|bento|feature-card)\b/.test(html),file);
     assert.match(html,/src="\/assets\/sf-vista.webp"/);
-    assert.match(html,/class="pixel pet-bird"/);
-    assert.match(html,/class="pixel pet-robot"/);
+    assert.match(html,/class="companion pet-clawd"/);
+    assert.match(html,/https:\/\/claude\.ai\/images\/clawd\/core\/Clawd-Still\.png/);
+    assert.match(html,/class="companion pet-codex"/);
+    assert.match(html,/https:\/\/persistent\.oaistatic\.com\/codex\/pets\/v1\/codex-spritesheet-v4\.webp/);
+    assert.equal((html.match(/class="pet-fallback"/g)||[]).length,2);
+    assert.equal((html.match(/referrerpolicy="no-referrer"/g)||[]).length,2);
+    assert.doesNotMatch(html,/pet-bird|pet-robot/);
   }
   assert.match(home,/src="\/scene-[0-9a-f]{12}\.js"/);
   assert.match(home,/src="\/app-[0-9a-f]{12}\.js"/);

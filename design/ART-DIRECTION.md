@@ -11,15 +11,20 @@ Reviewed supplied screenshot references (illustrated Arbor/Corniche/Canopy endin
 - Memorables (https://memorabl.es/), Refero (https://refero.design/), Mobbin (https://mobbin.com/), 21st (https://21st.dev/): visual direction and shipped interaction patterns; not a pattern library as the final design.
 - DjectStudio (https://djectstudio.com/), Slidshift (https://slidshift.com/), Shotreel (https://shotreel.app/): composition, presentation and film sequencing references; no template import.
 - Neat Icons (https://neaticons.com/), Logosystem (https://logosystem.co/), SVGL (https://svgl.app/), Component Gallery (https://component.gallery/): restraint in iconography, marks and semantic controls. Preserve Yoshlar's official logo and use text arrows rather than a decorative icon library.
-- Claude developer site (https://claude.dev/): developer culture and playful detail; two original pixel companions nod to Claude Code and Codex, not official mascots or endorsements.
+- Claude developer site (https://claude.dev/): developer culture and playful detail; the user revised the companion direction to actual Clawd and Codex; Buildcored (https://buildcored.com/) demonstrates a small strolling Clawd. Use first-party remote artwork, not copied site code or an imitation, with restrained hover movement and text fallbacks. No endorsement.
 - CSS Design Awards, Dec 2026 and other 2026 entries: cinematic, typographic, WebGL and motion-led work. Use motion as an accent, not a mandatory scroll experience.
 
 ## Acceptance contract
 
 - Continuous paper and ink composition; no cards, raised panels, border-enclosed controls, pills, bento grids or boxed section fills. Images are editorial photographs, not card backgrounds. Use purposeful whitespace, horizontal reading rules only where useful, scale shifts and an illustrated full-width ending. Preserve official logo even though its mark has a square silhouette; focus outlines are essential accessibility indicators, not layout chrome.
-- Home: broad typography, one authentic full-bleed documentary photograph, original mathematical globe/route illustration, editorial founder register, one-at-a-time photo archive and a memorable Golden Gate footer. Two original developer companions are incidental; no fabricated affiliations.
+- Home: broad typography, one authentic full-bleed documentary photograph, original mathematical globe/route illustration, editorial founder register, one-at-a-time photo archive and a memorable Golden Gate footer. The two developer companions are incidental, using first-party Clawd and Codex imagery; no fabricated affiliations.
 - All 16 routes, 11 founder profiles, search, category filter, 19 photos, mobile menu, lightbox and official application link remain functional. No data collection. Desktop single line directories adapt to readable stacked rows. Text actions are underlined or arrow-marked, keyboard focus obvious, touch targets normally 44px. Modal occupies the whole viewport rather than a floating box.
 - English only. 320/390/768/1440 px reflow, keyboard checks, reduced motion (no looping programmatic animation); no hover-exclusive content. All art is decorative or explicitly labeled with text alternatives. Maintain 4.5:1 contrast for body copy.
 - Confidence: founder profile data and photos remain the previously acquired official archive, not newly verified claims. No production domain/DNS change. The separate Pages review uses noindex. No new third-party JS dependencies.
 - Prior editable Figma token specimen: https://www.figma.com/design/G2TBO9V933BcdJ3134zjMV (previous foundations, not a current full-page mockup). Original Blender source remains in design/render-bridge.py as history; page uses a new live projection.
 - Rollback: original commits remain in history. Deploy the current static build using the separate gh-pages branch.
+
+## Companion asset provenance / 2027-01-01
+- Clawd still: https://claude.ai/images/clawd/core/Clawd-Still.png (official Anthropic artwork, displayed via a clipped image).
+- Codex: https://persistent.oaistatic.com/codex/pets/v1/codex-spritesheet-v4.webp (official public Codex pet CDN; 8×9 atlas, 192×208 cell, as documented at https://github.com/openai/codex/blob/main/codex-rs/tui/src/pets/catalog.rs and asset_pack.rs; display the first idle cell).
+- Both are externally referenced rather than redistributed in the repository. No partnership claim; verify vendor permissions before production. The footer uses a reduced-motion-safe hover/focus lift, and text links if remote artwork is unavailable.

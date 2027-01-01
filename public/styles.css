@@ -119,13 +119,21 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .footer-links a{min-height:32px;display:inline-flex;align-items:center;gap:6px}
 .footer-links a:hover{text-decoration:underline;text-underline-offset:5px}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);gap:16px;padding-top:15px;font:400 .73rem/1.5 var(--mono);color:var(--muted)}
-.companions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.companions a{width:44px;height:44px;display:grid;place-items:center;position:relative}
-.companions a:hover .pixel{transform:translateY(-4px)}
-.pixel{width:3px;height:3px;position:absolute;top:12px;left:8px;background:transparent;transition:transform .2s var(--ease)}
-/* Hand-designed 9x8 pixel silhouettes — not official brand mascots. */
-.pet-bird{color:#ab4b2b;box-shadow:9px 0,12px 0,6px 3px,9px 3px,12px 3px,15px 3px,18px 3px,3px 6px,6px 6px,9px 6px,15px 6px,18px 6px,21px 6px,0px 9px,3px 9px,6px 9px,9px 9px,12px 9px,15px 9px,18px 9px,3px 12px,6px 12px,9px 12px,12px 12px,15px 12px,6px 15px,9px 15px,12px 15px,9px 18px,15px 18px,9px 21px,12px 21px,15px 21px,18px 21px}
-.pet-robot{color:#405e50;box-shadow:12px 0,12px 3px,6px 6px,9px 6px,12px 6px,15px 6px,18px 6px,3px 9px,6px 9px,9px 9px,12px 9px,15px 9px,18px 9px,21px 9px,3px 12px,6px 12px,12px 12px,18px 12px,21px 12px,3px 15px,6px 15px,9px 15px,12px 15px,15px 15px,18px 15px,21px 15px,6px 18px,9px 18px,12px 18px,15px 18px,18px 18px,6px 21px,18px 21px}
+/* The official artwork is displayed from the vendors' public asset URLs.
+   Text links remain readable if the optional lazy-loaded art is unavailable. */
+.companions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.companion{min-width:44px;height:48px;display:grid;place-items:center;position:relative;color:var(--muted)}
+.pet-fallback{font:400 .69rem/1.4 var(--mono);text-underline-offset:4px;text-decoration:underline}
+.pet-window{display:block;visibility:hidden;position:absolute;overflow:hidden;pointer-events:none;transition:transform .24s var(--ease)}
+.companion.pet-loaded .pet-window{visibility:visible;position:relative}
+.companion.pet-loaded .pet-fallback{display:none}
+.companion:hover .pet-window,.companion:focus-visible .pet-window,.companion:active .pet-window{transform:translateY(-4px)}
+.pet-window img{position:absolute;max-width:none;display:block;image-rendering:pixelated}
+.pet-clawd .pet-window{width:38px;height:30px}
+.pet-clawd .pet-window img{width:86px;height:auto;bottom:0;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
+.pet-codex .pet-window{width:48px;height:52px}
+.pet-codex .pet-window img{width:384px;height:468px;top:0;left:0}
+@media(prefers-reduced-motion:reduce){.companion .pet-window{transition:none!important;transform:none!important}}
 .footer-vista{margin-top:-2px;position:relative;width:100%;overflow:hidden;line-height:0}
 .footer-vista img{width:100%;height:auto;aspect-ratio:3;object-fit:cover;object-position:center bottom;mask-image:linear-gradient(to bottom,transparent 0%,#000 22%)}
 .inner-page,.profile-page,.apply-page{padding-top:clamp(45px,7vw,100px)}
