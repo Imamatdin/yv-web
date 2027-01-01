@@ -9,7 +9,7 @@ const slug=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'
 const htmlFiles=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?htmlFiles(join(dir,e.name)):e.name.endsWith('.html')?[join(dir,e.name)]:[]);
 before(()=>{execFileSync(process.execPath,['src/build.mjs']);});
 test('all expected pages and exact founder routes are generated',()=>{
-  assert.equal(htmlFiles(dist).length,16);
+  assert.equal(htmlFiles(dist).length,18);
   assert.equal(new Set(profiles.map(slug)).size,profiles.length);
   for(const p of profiles)assert.ok(existsSync(join(dist,'founders',slug(p),'index.html')));
 });
@@ -59,7 +59,7 @@ test('card-free editorial layouts retain the geographic atlas, panorama and comp
   const home=read('index.html');
   assert.match(home,/class="route-atlas"/);
   assert.match(home,/src="\/assets\/route-relief\.webp"/);
-  assert.match(home,/srcset="\/assets\/route-relief-mobile\.webp"/);
+  assert.match(home,/srcset="\/assets\/route-portrait\.webp"/);
   assert.match(home,/11,100 km/);
   assert.match(home,/From Uzbekistan\.<\/span><em>To Silicon Valley\./);
   assert.match(home,/class="route-city route-tashkent"[^>]*>Tashkent/);
@@ -104,5 +104,28 @@ test('founder stories are evidence-linked, preserve all profile routes, and do n
     assert.ok(html.includes('class="story-source"'));
     assert.ok(html.includes('href="'+story.source+'"'));
     assert.doesNotMatch(html,/<blockquote/);
+  }
+});
+
+test('explicit mobile and desktop previews share the canonical content but select different art direction',()=>{
+  const auto=read('index.html'), mobile=read('mobile/index.html'), desktop=read('desktop/index.html');
+  assert.match(auto,/data-layout="auto"/);
+  assert.match(auto,/href="\/mobile-[0-9a-f]{12}\.css" media="\(max-width:760px\)"/);
+  assert.match(mobile,/data-layout="mobile"/);
+  assert.match(mobile,/href="\/mobile-[0-9a-f]{12}\.css" media="all"/);
+  assert.match(mobile,/media="all" srcset="\/assets\/g05.webp"/);
+  assert.match(mobile,/media="all" srcset="\/assets\/route-portrait.webp"/);
+  assert.match(mobile,/A home for<\/span><em>Uzbek founders\./);
+  assert.match(mobile,/href="#office"/);
+  assert.match(mobile,/href="#gallery"/);
+  assert.match(desktop,/data-layout="desktop"/);
+  assert.doesNotMatch(desktop,/href="\/mobile-[0-9a-f]{12}\.css"|srcset="/);
+  assert.match(desktop,/src="\/assets\/g14.webp"/);
+  assert.match(desktop,/src="\/assets\/route-relief.webp"/);
+  for(const html of [mobile,desktop])assert.match(html,/name="robots" content="noindex,nofollow"/);
+  for(const html of [auto,mobile,desktop]){
+    const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+    assert.equal(new Set(ids).size,ids.length);
+    assert.match(html,/href="\/apply\/"/);
   }
 });

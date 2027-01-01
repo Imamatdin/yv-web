@@ -12,8 +12,8 @@ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()
 for(const file of walk(dist).filter(f=>f.endsWith('.html'))){
   let html=readFileSync(file,'utf8');
   html=html.replace(/\b(href|src|srcset)="\/(?!\/)/g,(_m,attr)=>attr+'="'+base+'/')
-    .replace(/"src":"\/(?!\/)/g,'"src":"'+base+'/')
-    .replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
+    .replace(/"src":"\/(?!\/)/g,'"src":"'+base+'/');
+  if(!html.includes('name="robots"'))html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
   writeFileSync(file,html);
 }
 const cssPaths=walk(dist).filter(f=>/\.css$/.test(f));
@@ -29,12 +29,12 @@ function target(url){
   if(hash)assert.ok(readFileSync(file,'utf8').includes('id="'+hash+'"'), 'Missing anchor: '+url);
 }
 const files=walk(dist).filter(f=>f.endsWith('.html'));
-assert.equal(files.length,16);
+assert.equal(files.length,18);
 for(const file of files){
  const html=readFileSync(file,'utf8');
  assert.ok(html.includes('content="noindex,nofollow"'));
- for(const [,url] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g))if(url.startsWith('/'))target(url);
+ for(const [,url] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g))if(url.startsWith('/'))target(url);else if(url.startsWith('#'))assert.ok(html.includes('id="'+url.slice(1)+'"'),'Missing local anchor: '+url);
  for(const [,url] of html.matchAll(/"src":"([^"]+)"/g))if(url.startsWith('/'))target(url);
 }
 for(const cssPath of cssPaths)for(const [,url] of readFileSync(cssPath,'utf8').matchAll(/url\('([^']+)'\)/g))if(url.startsWith('/'))target(url);
-console.log('Checked all 16 static Pages routes, links, gallery and font URLs at '+base+'/');
+console.log('Checked all 18 static Pages routes, links, gallery and font URLs at '+base+'/');

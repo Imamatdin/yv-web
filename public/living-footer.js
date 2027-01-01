@@ -86,7 +86,9 @@ function mountFooter(footer){
     if(!ctx)return;
     const rect=vista.getBoundingClientRect();
     width=rect.width;height=rect.height;dpr=Math.min(2,window.devicePixelRatio||1);
-    position=matchMedia('(max-width: 760px)').matches?.54:.5;
+    const layout=document.body.dataset.layout;
+    const isMobile=layout==='mobile'||(layout!=='desktop'&&matchMedia('(max-width: 760px)').matches);
+    position=isMobile?.54:.5;
     canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
     draw(paused()?23:elapsed);
   }

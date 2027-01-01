@@ -61,13 +61,15 @@ print('Great-circle distance:',round(theta*6371),'km', 'endpoint XY', route[0],r
 def smooth(v):
     v=np.clip(v,0,1);return v*v*(3-2*v)
 
-def render(name,W,H,left,right,top):
-    bottom=top-(right-left)*H/W
+def render(name,W,H,left,right,top,rotate=0):
+    angle=math.radians(rotate)
+    ca,sa=math.cos(angle),math.sin(angle)
     def px(x,y):
-        return (x-left)*W/(right-left),(top-y)*W/(right-left)
+        u,v=ca*x+sa*y,-sa*x+ca*y
+        return (u-left)*W/(right-left),(top-v)*W/(right-left)
     yy,xx=np.mgrid[:H,:W]
     x=left+xx*(right-left)/W;y=top-yy*(right-left)/W
-    lat,lon=inverse(x,y)
+    lat,lon=inverse(ca*x-sa*y,sa*x+ca*y)
     coords=np.array([(90-lat)*RH/180,(lon+180)*RW/360])
     land=map_coordinates(source_mask,coords,order=1,mode='wrap')
     height=map_coordinates(source_height,coords,order=1,mode='wrap')
@@ -105,7 +107,7 @@ def render(name,W,H,left,right,top):
     rgb=np.round(PAPER[None,None,:]*(1-ink[:,:,None])+INK[None,None,:]*ink[:,:,None]).astype('uint8')
     art=Image.fromarray(rgb,'RGB');d=ImageDraw.Draw(art)
     points=[px(*p) for p in route]
-    scale=W/1600
+    scale=W/(1000 if rotate else 1600)
     d.line(points,fill=tuple(PAPER.astype(int)),width=max(4,round(11*scale)),joint='curve')
     d.line(points,fill=COPPER,width=max(2,round(5.5*scale)),joint='curve')
     for x0,y0 in (points[0],points[-1]):
@@ -114,6 +116,8 @@ def render(name,W,H,left,right,top):
     art.save(OUT/name,quality=91,method=6)
     print(name,'endpoint percentages',[(round(x0/W*100,3),round(y0/H*100,3)) for x0,y0 in (points[0],points[-1])])
 
-# Separately composed plates: a panoramic desktop and an intimate mobile crop.
+# Independently composed plates: desktop landscape, mobile portrait projection.
+# The portrait rotation is not a rotation of the rendered raster; geography,
+# elevation shade, graticule and route are projected afresh.
 render('route-relief.webp',1600,920,-1.36,1.36,.98)
-render('route-relief-mobile.webp',1000,650,-1.21,1.21,.92)
+render('route-portrait.webp',1000,1220,-.72,1.02,1.23,rotate=55)
