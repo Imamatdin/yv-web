@@ -11,7 +11,7 @@ const dist=resolve('dist');
 const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]);
 for(const file of walk(dist).filter(f=>f.endsWith('.html'))){
   let html=readFileSync(file,'utf8');
-  html=html.replace(/\b(href|src)="\/(?!\/)/g,(_m,attr)=>attr+'="'+base+'/')
+  html=html.replace(/\b(href|src|srcset)="\/(?!\/)/g,(_m,attr)=>attr+'="'+base+'/')
     .replace(/"src":"\/(?!\/)/g,'"src":"'+base+'/')
     .replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
   writeFileSync(file,html);
@@ -33,7 +33,7 @@ assert.equal(files.length,16);
 for(const file of files){
  const html=readFileSync(file,'utf8');
  assert.ok(html.includes('content="noindex,nofollow"'));
- for(const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g))if(url.startsWith('/'))target(url);
+ for(const [,url] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g))if(url.startsWith('/'))target(url);
  for(const [,url] of html.matchAll(/"src":"([^"]+)"/g))if(url.startsWith('/'))target(url);
 }
 for(const cssPath of cssPaths)for(const [,url] of readFileSync(cssPath,'utf8').matchAll(/url\('([^']+)'\)/g))if(url.startsWith('/'))target(url);

@@ -50,14 +50,16 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .nav nav>a:hover,.nav nav>a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
 .nav-apply{color:var(--accent)}
 .menu-toggle{display:none}
-.hero-intro{padding-block:clamp(32px,5vw,72px) clamp(30px,3vw,48px)}
-.hero h1{margin-top:clamp(22px,2.5vw,40px);font-size:clamp(3.1rem,8.35vw,9.15rem);line-height:.98;letter-spacing:-.064em}
+.hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-areas:"title photo" "copy photo";column-gap:clamp(24px,3.7vw,64px);row-gap:clamp(20px,3.25vw,48px);align-items:center;margin-top:clamp(28px,5vw,72px)}
+.hero-title{grid-area:title;align-self:end}
+.hero h1{font-size:clamp(2.2rem,4.2vw,4.7rem);line-height:1.04;letter-spacing:-.055em}
+.hero h1 span,.hero h1 em{display:block}
 .hero h1 em{color:var(--accent);font-style:normal}
-.hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;margin-top:clamp(24px,3.1vw,50px)}
-.hero-bottom p{font-size:clamp(1.09rem,1.65vw,1.4rem);max-width:44ch;line-height:1.45}
-.hero-photo{position:relative}
-.hero-photo img{width:100%;height:clamp(310px,45vw,690px);object-fit:cover;object-position:50% 45%}
-.hero-photo figcaption{display:flex;justify-content:space-between;gap:15px;padding-block:12px}
+.hero-bottom{grid-area:copy;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:19px}
+.hero-bottom p{font-size:clamp(1.05rem,1.45vw,1.3rem);max-width:35ch;line-height:1.52;color:var(--muted)}
+.hero-photo{grid-area:photo;align-self:center;min-width:0}
+.hero-photo img{aspect-ratio:1.5;object-fit:cover;object-position:50% 48%;width:100%}
+.hero-photo figcaption{padding-top:10px}
 .section-heading,.office-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:clamp(38px,5.4vw,70px)}
 .section-heading .eyebrow,.office-intro .eyebrow{margin-bottom:18px}
 .section-heading>p{color:var(--muted);max-width:33ch;font-size:1.1rem;line-height:1.55}
@@ -65,16 +67,18 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .office-copy{flex:.72;max-width:42ch;min-width:0}
 .office-copy p,.office-details p{font-size:clamp(1.08rem,1.5vw,1.23rem);line-height:1.65;color:var(--muted);margin-bottom:18px}
 .office-copy p:first-child{color:var(--ink)}
-.route-figure{position:relative;margin:0 auto clamp(48px,9vw,114px);width:100%;max-width:1100px}
+.office-intro{margin-bottom:clamp(15px,3vw,36px)}
+.route-figure{position:relative;margin:0 auto clamp(50px,7vw,95px);width:min(100%,1120px)}
 .route-atlas{position:relative;isolation:isolate}
-.route-atlas img{width:100%;aspect-ratio:5/3;object-fit:contain}
-.route-city{position:absolute;z-index:1;top:calc(var(--city-y) + clamp(5px,1.25vw,14px));font:400 clamp(1rem,2.25vw,1.85rem)/1.1 var(--display);letter-spacing:-.035em;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 12px var(--paper)}
-/* Positions come from design/render-route.py, not decorative pins. */
-.route-tashkent{--city-y:56.478%;left:12.443%;transform:translateX(-12%)}
-.route-sf{--city-y:60.483%;right:15.923%;transform:translateX(12%);text-align:right}
-.route-ocean{position:absolute;left:59%;top:77%;transform:translate(-50%,-50%);font:400 clamp(.53rem,.9vw,.75rem)/1.3 var(--mono);text-transform:uppercase;letter-spacing:.14em;white-space:nowrap;color:var(--muted)}
-.route-figure figcaption{text-align:center;font:400 clamp(.83rem,1.6vw,1.04rem)/1.5 var(--text);margin-top:clamp(4px,1vw,12px)}
-.route-figure figcaption>span:not(.sr-only){font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.route-atlas picture{display:block}
+.route-atlas img{width:100%;height:auto;aspect-ratio:1600/920}
+.route-city{position:absolute;z-index:1;top:calc(var(--city-y) + clamp(5px,1vw,13px));font:400 clamp(1.05rem,2.2vw,1.9rem)/1.1 var(--display);letter-spacing:-.035em;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 10px var(--paper)}
+/* Endpoint locations are printed by design/render-route.py. */
+.route-tashkent{--city-y:34.2%;left:18.497%;transform:translateX(-17%)}
+.route-sf{--city-y:50.689%;right:18.738%;transform:translateX(16%);text-align:right}
+.route-ocean{position:absolute;left:60%;top:77%;transform:translate(-50%,-50%);font:400 clamp(.53rem,.9vw,.75rem)/1.3 var(--mono);text-transform:uppercase;letter-spacing:.13em;white-space:nowrap;color:var(--muted)}
+.route-figure figcaption{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;margin-top:clamp(4px,.8vw,10px);font:400 clamp(.75rem,1.25vw,.96rem)/1.4 var(--text)}
+.route-figure figcaption strong{font:400 clamp(1.7rem,3.7vw,3rem)/1 var(--display);letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
 .office-documentary{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(36px,7vw,118px);align-items:center}
 .office-documentary img{aspect-ratio:1.22;object-fit:cover;object-position:54% center}
 .office-documentary figcaption,.apply-photo figcaption{margin-top:12px}
@@ -226,10 +230,11 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .icon-button:hover{color:#efc0a1}
 .icon-button:focus-visible{outline-color:#efc0a1}
 #photo-caption{margin:17px auto 0;text-align:center}
-@media(max-width:900px){.hero h1{font-size:clamp(3.1rem,8.5vw,7rem)}.nav nav{gap:22px}.office-intro{gap:28px}.office-documentary{grid-template-columns:1fr .85fr;gap:34px}.footer-body{gap:28px}}
+@media(max-width:900px){.nav nav{gap:22px}.office-intro{gap:28px}.office-documentary{grid-template-columns:1fr .85fr;gap:34px}.footer-body{gap:28px}}
 @media(max-width:760px){
- html{scroll-padding-top:75px}
- .nav{min-height:68px;gap:15px}
+ :root{--section:clamp(57px,12vw,86px)}
+ html{scroll-padding-top:72px}
+ .nav{min-height:64px;gap:15px}
  .site-header:not(.js-ready) .nav{flex-wrap:wrap;padding-block:12px}
  .site-header:not(.js-ready) .nav nav{width:100%;flex-wrap:wrap;gap:12px}
  .site-header.js-ready .nav nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px var(--gutter) 26px;background:var(--paper);flex-direction:column;align-items:flex-start;gap:11px}
@@ -237,21 +242,30 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
  .site-header.js-ready .menu-toggle{display:flex;align-items:center;gap:12px;min-height:44px;border:0;background:none;color:var(--ink);padding:4px 0;font-weight:700}
  .menu-lines{width:19px;height:9px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .2s}
  .menu-toggle[aria-expanded=true] .menu-lines{transform:rotate(90deg)}
- .hero-intro{padding-top:36px}
- .hero h1{font-size:clamp(3.35rem,9.4vw,5.9rem);letter-spacing:-.057em}
- .hero-bottom,.office-documentary,.founder-feature,.callout,.profile-layout,.apply-layout,.application-details{grid-template-columns:1fr;gap:26px}
- .hero-bottom{margin-top:26px}
- .hero-bottom p{font-size:1.1rem}
- .hero-photo img{height:clamp(290px,61vw,500px);object-position:47% 47%}
- .hero-photo figcaption{font-size:.71rem;gap:10px}
- .hero-photo figcaption span:last-child{text-align:right}
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "photo" "copy";row-gap:19px;margin-top:22px}
+ .hero h1{font-size:clamp(2.1rem,10.6vw,4.4rem);letter-spacing:-.055em}
+ .hero-bottom,.office-documentary,.founder-feature,.callout,.profile-layout,.apply-layout,.application-details{grid-template-columns:1fr;gap:23px}
+ .hero-bottom{gap:9px;margin-top:0}
+ .hero-bottom p{font-size:1.04rem;max-width:46ch}
+ .hero-bottom .action{font-size:1.12rem}
+ .hero-photo{width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
+ .hero-photo img{aspect-ratio:1.5;object-fit:cover;object-position:center}
+ .hero-photo figcaption{font-size:.68rem;padding:8px var(--gutter) 0}
  .section-heading,.office-intro{flex-direction:column;align-items:flex-start;gap:22px}
  .office-intro>div:first-child{flex:auto}
  .office-intro h2 br{display:none}
  .office-copy{max-width:56ch}
- .route-figure{width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
- .route-city{font-size:clamp(.95rem,4.25vw,1.55rem)}
- .route-figure figcaption{padding-inline:var(--gutter)}
+ .office-intro{margin-bottom:10px}
+ .office-intro .eyebrow{margin-bottom:10px}
+ .office-copy p{margin-bottom:12px;font-size:1.04rem;line-height:1.55}
+ .route-figure{width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter));margin-bottom:35px}
+ .route-atlas img{aspect-ratio:1000/650}
+ .route-city{font-size:clamp(1rem,4.25vw,1.45rem)}
+ .route-tashkent{--city-y:30.19%;left:14.592%;transform:translateX(-17%)}
+ .route-sf{--city-y:46.585%;right:14.862%;transform:translateX(17%)}
+ .route-ocean{left:62%;top:78%;font-size:.54rem}
+ .route-figure figcaption{padding-inline:var(--gutter);gap:6px 10px;font-size:.77rem;align-items:baseline;margin-top:0}
+ .route-figure figcaption strong{font-size:1.85rem}
  .office-documentary{gap:27px}
  .office-details p{margin-bottom:23px}
  .founder-feature{gap:25px}
@@ -294,12 +308,10 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 }
 @media(max-width:380px){
  .wordmark{font-size:.9rem}.wordmark>span{font-size:.67rem}
- .hero h1{font-size:clamp(2.9rem,12.5vw,3.6rem)}
  h2{font-size:clamp(2.4rem,10vw,3.1rem)}
- .hero-photo figcaption{flex-direction:column;gap:2px}
- .hero-photo figcaption span:last-child{text-align:left}
  .founder-link{grid-template-columns:55px minmax(0,1fr) 17px;gap:8px 12px}
  .founder-name h2,.founder-name h3{font-size:1.62rem}
+ .route-figure figcaption span{flex-basis:100%}
  .footer-bottom{font-size:.68rem;gap:12px 8px}
  .companion-corner{min-width:136px}.companions{width:136px;gap:24px}
 }

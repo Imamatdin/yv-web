@@ -1,110 +1,119 @@
-"""Reproducible Pacific-centered atlas illustration using public-domain Natural Earth data.
-Run from any directory: python design/render-route.py (Pillow and NumPy).
-The city locations and line are geographic; this is NOT a commercial flight itinerary.
+"""Reproducible relief atlas (Python, Pillow, NumPy, SciPy).
+Natural Earth 110m coast/lake polygons, public domain.
+Elevation: Tom Patterson / Natural Earth III via Bjorn Sandvik's WebGL Earth
+(https://github.com/turban/webgl-earth/blob/master/images/elev_bump_4k.jpg).
+Lambert azimuthal equal-area projection, no political boundaries. The line
+is the spherical shortest geographic connection, not a flight itinerary.
 """
 from pathlib import Path
 import math, json
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import map_coordinates, gaussian_filter, sobel
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'public/assets'
-W, H = 1800, 1080
-WEST, EAST, SOUTH, NORTH = 40, 275, 3, 91
-PAPER = (247,244,237)
-INK = (66,86,72)
+PAPER = np.array((247,244,237),dtype=np.float32)
+INK = np.array((41,70,61),dtype=np.float32)
 COPPER = (166,62,33)
 TASHKENT = (41.2995,69.2401)
 SF = (37.7749,-122.4194)
-def xy(lat, lon):
-    return ((lon-WEST)/(EAST-WEST)*W, (NORTH-lat)/(NORTH-SOUTH)*H)
+LAT0,LON0 = np.radians((57,162))
+# Project around the northern Pacific. The azimuthal projection avoids the
+# enormous distortion of a polar route on an equirectangular chart.
+def project(lat, lon):
+    lat,lon=np.radians(lat),np.radians(lon)
+    dl=lon-LON0
+    k=np.sqrt(2/(1+np.sin(LAT0)*np.sin(lat)+np.cos(LAT0)*np.cos(lat)*np.cos(dl)))
+    return k*np.cos(lat)*np.sin(dl), k*(np.cos(LAT0)*np.sin(lat)-np.sin(LAT0)*np.cos(lat)*np.cos(dl))
+def inverse(x,y):
+    rho=np.hypot(x,y);c=2*np.arcsin(np.minimum(rho/2,1))
+    r=np.maximum(rho,1e-9)
+    lat=np.arcsin(np.clip(np.cos(c)*np.sin(LAT0)+y*np.sin(c)*np.cos(LAT0)/r,-1,1))
+    lon=LON0+np.arctan2(x*np.sin(c),r*np.cos(LAT0)*np.cos(c)-y*np.sin(LAT0)*np.sin(c))
+    return np.degrees(lat), (np.degrees(lon)+180)%360-180
 
 def polygons(path):
     for feature in json.loads(path.read_text())['features']:
         g=feature['geometry']
         yield from ([g['coordinates']] if g['type']=='Polygon' else g['coordinates'])
-
-def rings_on_map(ring):
-    # Preserve the Natural Earth split at the antimeridian; draw neighboring
-    # world copies so Asian and North American land meet naturally at 180°.
-    lo = min(p[0] for p in ring)
-    hi = max(p[0] for p in ring)
-    for shift in (-360,0,360,720):
-        if lo+shift>EAST or hi+shift<WEST: continue
-        yield [xy(lat, lon+shift) for lon,lat,*_ in ring]
-
-mask=Image.new('L',(W,H),0)
-coast=Image.new('L',(W,H),0)
-md=ImageDraw.Draw(mask)
-cd=ImageDraw.Draw(coast)
+RW,RH=4096,2048
+mask=Image.new('L',(RW,RH),0);md=ImageDraw.Draw(mask)
+def source_xy(ring):return [((lon+180)*RW/360,(90-lat)*RH/180) for lon,lat,*_ in ring]
 for poly in polygons(HERE/'ne_110m_land.geojson'):
-    for j,ring in enumerate(poly):
-        for points in rings_on_map(ring):
-            md.polygon(points,fill=255 if j==0 else 0)
-            cd.line(points,fill=155,width=2)
-# The source geometry has an antimeridian cut. It belongs to the data, not
-# the coastline. Remove that artificial seam from the outline.
-seam=round(xy(0,180)[0])
-cd.rectangle((seam-2,0,seam+2,H),fill=0)
+    for j,ring in enumerate(poly):md.polygon(source_xy(ring),fill=255 if j==0 else 0)
 for poly in polygons(HERE/'ne_110m_lakes.geojson'):
-    for ring in poly:
-        for points in rings_on_map(ring):
-            md.polygon(points,fill=0)
-            cd.line(points,fill=90,width=1)
-land=np.asarray(mask,dtype=np.float32)/255
-edge=np.asarray(coast,dtype=np.float32)/255
-yy,xx=np.mgrid[:H,:W]
-# Small paper-coloured holes and irregular fine stippling are generated from
-# a fixed seed to give this the character of an ink-printed travel atlas.
-rng=np.random.default_rng(20270101)
-stipple=Image.new('L',(W,H),0)
-sd=ImageDraw.Draw(stipple)
-for y in range(2,H,5):
-    for x in range(2,W,5):
-        px=x+int(rng.integers(-1,2));py=y+int(rng.integers(-1,2))
-        if land[min(H-1,py),min(W-1,px)]<.5:continue
-        radius=float(rng.choice([.55,.8,1.05,1.25]))
-        sd.ellipse((px-radius,py-radius,px+radius,py+radius),fill=int(rng.integers(85,210)))
-dots=np.asarray(stipple,dtype=np.float32)/255
-grain=rng.random((H,W),dtype=np.float32)
-alpha=land*(.30+.045*grain+.53*dots)
-alpha=np.maximum(alpha,edge*.70)
-# Hand-set geographic graticule, not a UI border.
-grid=Image.new('L',(W,H),0); gd=ImageDraw.Draw(grid)
-for lon in range(60,271,30):
-    x,_=xy(0,lon)
-    gd.line((x,0,x,H),fill=30,width=1)
-for lat in (15,30,45,60,75):
-    _,y=xy(lat,0)
-    gd.line((0,y,W,y),fill=32,width=1)
-alpha=np.maximum(alpha,np.asarray(grid,dtype=np.float32)/255*(1-land))
-# No rectangular panel: ink vanishes into the same page paper at its edges.
-def smooth(v):
-    v=np.clip(v,0,1);return v*v*(3-2*v)
-fade=smooth(xx/(W*.075))*smooth((W-1-xx)/(W*.075))*smooth(yy/(H*.055))*smooth((H-1-yy)/(H*.15))
-alpha*=fade
-rgb=np.round(np.array(PAPER)[None,None,:]*(1-alpha[:,:,None])+np.array(INK)[None,None,:]*alpha[:,:,None]).astype('uint8')
-art=Image.fromarray(rgb,'RGB')
-draw=ImageDraw.Draw(art)
+    for ring in poly:md.polygon(source_xy(ring),fill=0)
+source_mask=np.asarray(mask,dtype=np.float32)/255
+source_height=np.asarray(Image.open(HERE/'earth-elevation.jpg').convert('L'),dtype=np.float32)/255
+assert source_height.shape==(RH,RW)
 def unit(loc):
     lat,lon=map(math.radians,loc)
-    return np.array((math.cos(lat)*math.cos(lon), math.cos(lat)*math.sin(lon),math.sin(lat)))
+    return np.array((math.cos(lat)*math.cos(lon),math.cos(lat)*math.sin(lon),math.sin(lat)))
 a,b=unit(TASHKENT),unit(SF)
 theta=math.acos(float(np.dot(a,b)))
-points=[]
-for t in np.linspace(0,1,401):
+route=[]
+for t in np.linspace(0,1,500):
     v=(math.sin((1-t)*theta)*a+math.sin(t*theta)*b)/math.sin(theta)
-    lat=math.degrees(math.atan2(v[2],math.hypot(v[0],v[1])))
-    lon=math.degrees(math.atan2(v[1],v[0]))%360
-    points.append(xy(lat,lon))
-# Thin paper keyline preserves contrast over both land and sea.
-draw.line(points,fill=PAPER,width=15,joint='curve')
-draw.line(points,fill=COPPER,width=8,joint='curve')
-for x,y in (points[0],points[-1]):
-    draw.ellipse((x-15,y-15,x+15,y+15),fill=PAPER)
-    draw.ellipse((x-10,y-10,x+10,y+10),fill=COPPER)
-    draw.ellipse((x-4,y-4,x+4,y+4),fill=PAPER)
-OUT.mkdir(exist_ok=True)
-art.save(OUT/'pacific-atlas.webp',quality=90,method=6)
-print('Great-circle distance:',round(theta*6371),'km')
-print('Endpoint positions:',[(round(x/W*100,3),round(y/H*100,3)) for x,y in (points[0],points[-1])])
+    route.append(project(math.degrees(math.atan2(v[2],math.hypot(v[0],v[1]))), math.degrees(math.atan2(v[1],v[0]))))
+print('Great-circle distance:',round(theta*6371),'km', 'endpoint XY', route[0],route[-1])
+
+def smooth(v):
+    v=np.clip(v,0,1);return v*v*(3-2*v)
+
+def render(name,W,H,left,right,top):
+    bottom=top-(right-left)*H/W
+    def px(x,y):
+        return (x-left)*W/(right-left),(top-y)*W/(right-left)
+    yy,xx=np.mgrid[:H,:W]
+    x=left+xx*(right-left)/W;y=top-yy*(right-left)/W
+    lat,lon=inverse(x,y)
+    coords=np.array([(90-lat)*RH/180,(lon+180)*RW/360])
+    land=map_coordinates(source_mask,coords,order=1,mode='wrap')
+    height=map_coordinates(source_height,coords,order=1,mode='wrap')
+    # Multi-resolution relief: hillshade from real elevations, with subtle
+    # engraved fine topography instead of a flat grey silhouette.
+    broad=gaussian_filter(height,2.4)
+    fine=gaussian_filter(height,.8)
+    dx=sobel(broad,axis=1)/8;dy=sobel(broad,axis=0)/8
+    shadow=np.clip((dx+dy)*27,-.36,.46)
+    texture=np.clip(np.abs(fine-broad)*8,0,.22)
+    level=np.clip(height*2.7,0,1)
+    # Ink density rises over highlands; elevation bands create finely spaced
+    # contours rather than inventing mountain features.
+    band=np.abs(np.sin(np.pi*height*54))
+    contours=(1-smooth(band/.13))*smooth(height/.045)*.12
+    rng=np.random.default_rng(20270101)
+    grain=rng.random((H,W),dtype=np.float32)
+    # Offset dot screen on a fine grain of ink. Retains geographical detail at 390px.
+    halftone=((np.sin(xx*np.pi/2.5+yy*.53)*np.sin(yy*np.pi/2.5)>.45)).astype(np.float32)
+    ink=land*np.clip(.16+.21*level+.44*shadow+texture+contours+.052*grain+.038*halftone,.06,.7)
+    coast=np.clip(np.hypot(sobel(land,axis=0),sobel(land,axis=1))/4,0,1)
+    ink=np.maximum(ink,coast*.39)
+    # Faint curved geographic graticule, integrated into the print.
+    grid=Image.new('L',(W,H),0);gd=ImageDraw.Draw(grid)
+    for lon0 in range(-180,180,30):
+        points=[px(*project(l,lon0)) for l in np.linspace(0,88,180)]
+        gd.line(points,fill=19,width=1)
+    for lat0 in (15,30,45,60,75):
+        points=[px(*project(lat0,l)) for l in np.linspace(-180,180,721)]
+        gd.line(points,fill=19,width=1)
+    ink=np.maximum(ink,np.asarray(grid,dtype=np.float32)/255*(1-land*.55))
+    # Melt into the same cream stock on every side, not a painted rectangle.
+    fade=smooth(xx/(W*.065))*smooth((W-1-xx)/(W*.065))*smooth(yy/(H*.09))*smooth((H-1-yy)/(H*.14))
+    ink*=fade
+    rgb=np.round(PAPER[None,None,:]*(1-ink[:,:,None])+INK[None,None,:]*ink[:,:,None]).astype('uint8')
+    art=Image.fromarray(rgb,'RGB');d=ImageDraw.Draw(art)
+    points=[px(*p) for p in route]
+    scale=W/1600
+    d.line(points,fill=tuple(PAPER.astype(int)),width=max(4,round(11*scale)),joint='curve')
+    d.line(points,fill=COPPER,width=max(2,round(5.5*scale)),joint='curve')
+    for x0,y0 in (points[0],points[-1]):
+        for r,fill in [(12,tuple(PAPER.astype(int))),(8,COPPER),(3,tuple(PAPER.astype(int)))]:
+            r*=scale;d.ellipse((x0-r,y0-r,x0+r,y0+r),fill=fill)
+    art.save(OUT/name,quality=91,method=6)
+    print(name,'endpoint percentages',[(round(x0/W*100,3),round(y0/H*100,3)) for x0,y0 in (points[0],points[-1])])
+
+# Separately composed plates: a panoramic desktop and an intimate mobile crop.
+render('route-relief.webp',1600,920,-1.36,1.36,.98)
+render('route-relief-mobile.webp',1000,650,-1.21,1.21,.92)

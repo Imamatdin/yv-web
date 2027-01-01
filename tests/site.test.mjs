@@ -16,7 +16,7 @@ test('all expected pages and exact founder routes are generated',()=>{
 test('every internal href and src points to a generated file or valid page anchor',()=>{
   for(const file of htmlFiles(dist)){
     const html=readFileSync(file,'utf8');
-    for(const [,value] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){
+    for(const [,value] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)){
       if(!value.startsWith('/'))continue;
       const [path,hash]=value.split('#');
       let target=join(dist,path);
@@ -58,8 +58,10 @@ test('single top-level page heading and accessible navigation in each HTML page'
 test('card-free editorial layouts retain the geographic atlas, panorama and companion details',()=>{
   const home=read('index.html');
   assert.match(home,/class="route-atlas"/);
-  assert.match(home,/src="\/assets\/pacific-atlas\.webp"/);
+  assert.match(home,/src="\/assets\/route-relief\.webp"/);
+  assert.match(home,/srcset="\/assets\/route-relief-mobile\.webp"/);
   assert.match(home,/11,100 km/);
+  assert.match(home,/From Uzbekistan\.<\/span><em>To Silicon Valley\./);
   assert.match(home,/class="route-city route-tashkent"[^>]*>Tashkent/);
   assert.match(home,/class="route-city route-sf"[^>]*>San Francisco/);
   assert.doesNotMatch(home,/route-canvas|Trace the connection|route-fallback/);
