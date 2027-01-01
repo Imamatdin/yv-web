@@ -69,6 +69,8 @@ test('card-free editorial layouts retain the original route, panorama and compan
     assert.match(html,/class="pixel pet-bird"/);
     assert.match(html,/class="pixel pet-robot"/);
   }
-  assert.ok(existsSync(join(dist,'scene.js')));
+  assert.match(home,/src="\/scene-[0-9a-f]{12}\.js"/);
+  assert.match(home,/src="\/app-[0-9a-f]{12}\.js"/);
+  assert.match(home,/href="\/styles-[0-9a-f]{12}\.css"/);
   assert.ok(existsSync(join(dist,'assets/sf-vista.webp')));
 });

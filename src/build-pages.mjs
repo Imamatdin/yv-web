@@ -16,8 +16,8 @@ for(const file of walk(dist).filter(f=>f.endsWith('.html'))){
     .replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
   writeFileSync(file,html);
 }
-const cssPath=join(dist,'styles.css');
-writeFileSync(cssPath,readFileSync(cssPath,'utf8').replaceAll("url('/assets/","url('"+base+"/assets/"));
+const cssPaths=walk(dist).filter(f=>/\.css$/.test(f));
+for(const cssPath of cssPaths)writeFileSync(cssPath,readFileSync(cssPath,'utf8').replaceAll("url('/assets/","url('"+base+"/assets/"));
 writeFileSync(join(dist,'.nojekyll'),'');
 // Validate generated links, anchor destinations, gallery data, and font URLs.
 function target(url){
@@ -36,5 +36,5 @@ for(const file of files){
  for(const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g))if(url.startsWith('/'))target(url);
  for(const [,url] of html.matchAll(/"src":"([^"]+)"/g))if(url.startsWith('/'))target(url);
 }
-for(const [,url] of readFileSync(cssPath,'utf8').matchAll(/url\('([^']+)'\)/g))if(url.startsWith('/'))target(url);
+for(const cssPath of cssPaths)for(const [,url] of readFileSync(cssPath,'utf8').matchAll(/url\('([^']+)'\)/g))if(url.startsWith('/'))target(url);
 console.log('Checked all 16 static Pages routes, links, gallery and font URLs at '+base+'/');

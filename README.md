@@ -55,7 +55,7 @@ See [the art-direction brief](design/ART-DIRECTION.md). The previous [editable F
 
 ## QA, 2027-01-01
 
-Passed eight automated tests: all 16 expected routes with unique profile slugs; every internal link, anchor and asset; static profiles; 19 gallery photos; safe application handoff; semantic headings/navigation; server responses; and regression checks for the continuous layout, route, illustration and developer companions. The Pages build validates the /yv-web/ link, asset and gallery paths. Node syntax checks also passed.
+Passed eight automated tests: all 16 expected routes with unique profile slugs; every internal link, anchor and asset; static profiles; 19 gallery photos; safe application handoff; semantic headings/navigation; server responses; and regression checks for the continuous layout, route, illustration and developer companions. The Pages build validates the /yv-web/ link, asset and gallery paths. CSS and JS filenames are content-fingerprinted to prevent stale cached assets after a Pages update. Node syntax checks also passed.
 
 Manual Chrome preview checks: desktop ~1363 CSS px; original photo archive next action 1/19 → 2/19, Escape close with restored focus; Robotics filter three matches, nonsense query zero, resetting eleven; Husan Mavlonov profile navigation; route animation; footer illustration loaded; fonts loaded. Responsive iframe screenshots at 320, 390, 590 and 768 CSS px; mobile menu open and Escape close verified. Real mobile hardware, full browser matrix, 200% zoom and screen-reader review not completed; no production application, deployment or accessibility-compliance claim. The application handoff is unchanged.
 
