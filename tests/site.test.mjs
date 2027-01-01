@@ -129,3 +129,20 @@ test('explicit mobile and desktop previews share the canonical content but selec
     assert.match(html,/href="\/apply\/"/);
   }
 });
+
+test('all pages keep the six existing footer links in one accessible navigation group, without a layout switcher',()=>{
+  for(const file of htmlFiles(dist)){
+    const html=readFileSync(file,'utf8');
+    const footer=html.match(/<footer class="footer">(.+?)<\/footer>/)?.[1];
+    assert.ok(footer,file+' missing footer');
+    const nav=footer.match(/<nav class="footer-navigation" aria-label="Footer navigation">(.+?)<\/nav>/)?.[1];
+    assert.ok(nav,file+' missing footer navigation');
+    assert.equal((nav.match(/<a href=/g)||[]).length,6);
+    for(const label of ['The office','Founders','Life in SF','Join the waitlist','LinkedIn','Yoshlar Ventures'])assert.ok(nav.includes('>'+label),file+' missing '+label);
+    assert.match(nav,/href="(?:\/#office|#office)"/);
+    assert.match(nav,/href="\/founders\/"/);
+    assert.match(nav,/href="(?:\/#gallery|#gallery)"/);
+    assert.match(nav,/href="\/apply\/"/);
+    assert.doesNotMatch(footer,/footer-views|Homepage layout|href="\/mobile\/"[^>]*>Mobile|href="\/desktop\/"[^>]*>Desktop/);
+  }
+});
