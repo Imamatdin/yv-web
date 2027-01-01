@@ -11,7 +11,7 @@ Reviewed supplied screenshot references (illustrated Arbor/Corniche/Canopy endin
 - Memorables (https://memorabl.es/), Refero (https://refero.design/), Mobbin (https://mobbin.com/), 21st (https://21st.dev/): visual direction and shipped interaction patterns; not a pattern library as the final design.
 - DjectStudio (https://djectstudio.com/), Slidshift (https://slidshift.com/), Shotreel (https://shotreel.app/): composition, presentation and film sequencing references; no template import.
 - Neat Icons (https://neaticons.com/), Logosystem (https://logosystem.co/), SVGL (https://svgl.app/), Component Gallery (https://component.gallery/): restraint in iconography, marks and semantic controls. Preserve Yoshlar's official logo and use text arrows rather than a decorative icon library.
-- Claude developer site (https://claude.dev/): developer culture and playful detail; the user revised the companion direction to actual Clawd and Codex; Buildcored (https://buildcored.com/) demonstrates a small strolling Clawd. Use first-party remote artwork, not copied site code or an imitation, with restrained hover movement and text fallbacks. No endorsement.
+- Claude developer site (https://claude.dev/): developer culture and playful detail; the user revised the companion direction to actual Clawd and Codex; Buildcored (https://buildcored.com/) demonstrates a small strolling Clawd. Use first-party artwork, not copied site code or an imitation, with restrained hover movement and text fallbacks. No endorsement.
 - CSS Design Awards, Dec 2026 and other 2026 entries: cinematic, typographic, WebGL and motion-led work. Use motion as an accent, not a mandatory scroll experience.
 
 ## Acceptance contract
@@ -25,6 +25,6 @@ Reviewed supplied screenshot references (illustrated Arbor/Corniche/Canopy endin
 - Rollback: original commits remain in history. Deploy the current static build using the separate gh-pages branch.
 
 ## Companion asset provenance / 2027-01-01
-- Clawd still: https://claude.ai/images/clawd/core/Clawd-Still.png (official Anthropic artwork, displayed via a clipped image).
+- Clawd still: https://claude.ai/images/clawd/core/Clawd-Still.png (official Anthropic artwork, unmodified source stored as public/assets/clawd-still.png after live hotlinking failed; displayed via a clipped image).
 - Codex: https://persistent.oaistatic.com/codex/pets/v1/codex-spritesheet-v4.webp (official public Codex pet CDN; 8×9 atlas, 192×208 cell, as documented at https://github.com/openai/codex/blob/main/codex-rs/tui/src/pets/catalog.rs and asset_pack.rs; display the first idle cell).
-- Both are externally referenced rather than redistributed in the repository. No partnership claim; verify vendor permissions before production. The footer uses a reduced-motion-safe hover/focus lift, and text links if remote artwork is unavailable.
+- The original Clawd image is stored unmodified for the review build; the Codex atlas is externally referenced rather than redistributed. No partnership claim; verify vendor permissions before production. The footer uses a reduced-motion-safe hover/focus lift, and text links if remote artwork is unavailable.

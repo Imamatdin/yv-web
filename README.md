@@ -1,6 +1,6 @@
 # Yoshlar Ventures — San Francisco
 
-Experimental editorial redesign, 2027-01-01. A standalone, host-independent redesign of the December 19 editorial prototype. No third-party runtime dependencies, analytics, API keys or framework lock-in. Two optional vendor-hosted companion images are the only cross-origin asset requests; all core content is self-hosted.
+Experimental editorial redesign, 2027-01-01. A standalone, host-independent redesign of the December 19 editorial prototype. No third-party runtime dependencies, analytics, API keys or framework lock-in. The optional Codex sprite atlas is the only cross-origin asset request; all core content is self-hosted.
 
 ## Run
 
@@ -48,7 +48,7 @@ See [the art-direction brief](design/ART-DIRECTION.md). The previous [editable F
 
 - Light ivory canvas, charcoal/forest neutrals, muted burnt-orange accent; orange reserved primarily for key actions and selected display.
 - Original logo and authentic photos of the office and founders. The footer is an original AI-generated Golden Gate print-style illustration, not documentary imagery. Fonts are licensed under included OFL files: Fraunces, DM Sans, DM Mono.
-- Continuous no-card typography and photographs; office explanation, interactive SF–Tashkent globe, featured founder register, full-screen documentary photo archive and application handoff. Two tiny footer companions link out to Claude and Codex. Their authentic artwork is embedded from the vendors’ public first-party asset URLs, not bundled or modified; these references are not endorsements or partnerships. The links remain usable as text when assets fail or JavaScript is off. The two optional lazy-loaded images are the only external image requests and omit the referring URL. Confirm applicable brand permissions before production release.
+- Continuous no-card typography and photographs; office explanation, interactive SF–Tashkent globe, featured founder register, full-screen documentary photo archive and application handoff. Two tiny footer companions link out to Claude and Codex. Clawd uses the unmodified first-party PNG downloaded from Anthropic’s public asset URL, stored locally for reliability because hotlinking failed. Codex uses the first-party public sprite atlas remotely rather than bundling it; these references are not endorsements or partnerships. The links remain usable as text when assets fail or JavaScript is off. The single optional lazy-loaded external image omits the referring URL. Confirm applicable brand permissions before production release.
 - Searchable, filterable 11-profile directory and stable individual profile routes, with no-JS fallback.
 - Gallery has 19 archival photos, native modal, keyboard navigation, Escape dismissal, focus recovery and a standalone no-JS gallery archive.
 - English-only, matching the previous design. Mobile navigation, reduced motion, local typography and no compulsory JavaScript to read content.

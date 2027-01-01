@@ -13,7 +13,7 @@ test('static server serves routes, assets, redirects, 404, health, and rejects P
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+server.address().port;
  try {
-  let r=await fetch(base);assert.equal(r.status,200);assert.equal(await r.text(),'<h1>Home</h1>');assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');assert.match(r.headers.get('content-security-policy'),/img-src 'self' https:\/\/claude\.ai\/images\/clawd\/core\/Clawd-Still\.png https:\/\/persistent\.oaistatic\.com\/codex\/pets\/v1\/codex-spritesheet-v4\.webp;/);
+  let r=await fetch(base);assert.equal(r.status,200);assert.equal(await r.text(),'<h1>Home</h1>');assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');assert.match(r.headers.get('content-security-policy'),/img-src 'self' https:\/\/persistent\.oaistatic\.com\/codex\/pets\/v1\/codex-spritesheet-v4\.webp;/);
   r=await fetch(base+'/apply?source=hero',{redirect:'manual'});assert.equal(r.status,308);assert.equal(r.headers.get('location'),'/apply/?source=hero');
   r=await fetch(base+'/apply/');assert.equal(r.status,200);assert.equal(await r.text(),'Apply');
   r=await fetch(base+'/assets/logo.png',{method:'HEAD'});assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/png');assert.equal(await r.text(),'');
